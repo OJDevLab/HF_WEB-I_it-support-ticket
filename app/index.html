@@ -13,6 +13,22 @@
         <option>Servicedesk</option>
         <option>Bearbeiter</option>
     </select>
+    <form id="formular">
+        <h2>Problem melden</h2>
+        <label for="titel">Titel</label>
+        <input id="titel" required>
+        <label for="kategorie">Kategorie</label>
+        <select id="kategorie" required>
+            <option value="">Bitte wählen</option>
+            <option>Hardware</option>
+            <option>Software</option>
+            <option>Netzwerk</option>
+            <option>Zugang</option>
+        </select>
+        <label for="beschreibung">Beschreibung</label>
+        <textarea id="beschreibung" required></textarea>
+        <button type="submit">Ticket senden</button>
+    </form>
     <div id="ticket-list"></div>
 
     

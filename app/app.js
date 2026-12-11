@@ -109,6 +109,7 @@ function aktuelleRolle() {
 
 function ticketsAnzeigen() {
     const rolle = aktuelleRolle();
+    document.getElementById('formular').hidden = rolle !== 'Melder';
     const liste = document.getElementById('ticket-list');
     liste.innerHTML = ladenTickets()
         .map(t => {
@@ -117,9 +118,16 @@ function ticketsAnzeigen() {
                 .filter(w => w.von === t.status && w.rolle === rolle)
                 .map(w => `<button onclick="klicken(${t.id}, '${w.nach}')">${w.nach}</button>`)
                 .join(' ');
-            return `<p>#${t.id} · ${t.titel} · ${t.status} ${buttons}</p>`;
+            return `<p>#${t.id} · ${esc(t.titel)} · ${t.status} ${buttons}</p>`;
         })
         .join('');
+}
+
+// Text sicher ins HTML einsetzen: aus <script> wird harmloser Text (Schutz vor XSS)
+function esc(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 function klicken(id, nach) {
@@ -127,7 +135,29 @@ function klicken(id, nach) {
     ticketsAnzeigen();
 }
 
+function ticketErfassen(event) {
+    event.preventDefault(); // Seite nicht neu laden
+    const tickets = ladenTickets();
+    const jetzt = new Date().toISOString();
+    tickets.push({
+        id: Math.max(0, ...tickets.map(t => t.id)) + 1,
+        titel: document.getElementById('titel').value,
+        beschreibung: document.getElementById('beschreibung').value,
+        kategorie: document.getElementById('kategorie').value,
+        prioritaet: null,
+        status: 'Neu',
+        melder: 'Melder',
+        bearbeiter: null,
+        gemeldet: jetzt,
+        verlauf: [{ zeit: jetzt, rolle: 'Melder', text: 'Ticket erfasst' }]
+    });
+    speichernTickets(tickets);
+    event.target.reset();
+    ticketsAnzeigen();
+}
+
 // 5. Start: was beim Öffnen der Seite passiert
 beispieleAnlegen();
 ticketsAnzeigen();
 document.getElementById('rolle').addEventListener('change', ticketsAnzeigen);
+document.getElementById('formular').addEventListener('submit', ticketErfassen);
