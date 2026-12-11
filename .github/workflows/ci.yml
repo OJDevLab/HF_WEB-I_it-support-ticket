@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntax prüfen
+        run: node --check app/app.js
+
+      - name: Tests
+        run: node tests/test.js
+
+      - name: Docker-Image bauen und testen
+        run: |
+          docker build -f infra/Dockerfile -t it-support-ticket .
+          docker run -d -p 8080:80 it-support-ticket
+          sleep 2
+          curl -f http://localhost:8080/
