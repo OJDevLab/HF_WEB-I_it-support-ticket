@@ -103,5 +103,31 @@ function statusWechseln(id, neuerStatus, rolle, text) {
 }
 
 // 4. Anzeige: Tickets ins HTML schreiben
+function aktuelleRolle() {
+    return document.getElementById('rolle').value;
+}
+
+function ticketsAnzeigen() {
+    const rolle = aktuelleRolle();
+    const liste = document.getElementById('ticket-list');
+    liste.innerHTML = ladenTickets()
+        .map(t => {
+            // nur die Wechsel, die diese Rolle bei diesem Status darf
+            const buttons = erlaubteWechsel
+                .filter(w => w.von === t.status && w.rolle === rolle)
+                .map(w => `<button onclick="klicken(${t.id}, '${w.nach}')">${w.nach}</button>`)
+                .join(' ');
+            return `<p>#${t.id} · ${t.titel} · ${t.status} ${buttons}</p>`;
+        })
+        .join('');
+}
+
+function klicken(id, nach) {
+    statusWechseln(id, nach, aktuelleRolle(), `Status auf ${nach} gesetzt`);
+    ticketsAnzeigen();
+}
 
 // 5. Start: was beim Öffnen der Seite passiert
+beispieleAnlegen();
+ticketsAnzeigen();
+document.getElementById('rolle').addEventListener('change', ticketsAnzeigen);
