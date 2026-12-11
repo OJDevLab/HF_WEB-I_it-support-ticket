@@ -1,0 +1,67 @@
+/* Farben und Masse nach dem Style-Board (docs/wireframes/5-styleboard.png) */
+body {
+    margin: 0 auto;
+    max-width: 900px;
+    padding: 24px;
+    background: #F4F4F2;
+    color: #1B1B1A;
+    font-family: system-ui, sans-serif;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 18px; margin-top: 0; }
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #BDBDB7;
+    border-radius: 8px;
+    font: inherit;
+}
+
+#rolle { width: auto; }
+
+/* Karten: Formular und jedes Ticket */
+form, #ticket-list p {
+    background: #FFFFFF;
+    border: 1px solid #D9D9D4;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+}
+
+/* Buttons mindestens 44 px hoch (Touch-Ziel) */
+button {
+    min-height: 44px;
+    margin: 8px 8px 0 0;
+    padding: 10px 16px;
+    border: 1px solid #1B1B1A;
+    border-radius: 8px;
+    background: #1B1B1A;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: #3A3A38; }
+
+/* Status immer als Text, Farbe nur zusätzlich */
+.status {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid #B9CBF2;
+    border-radius: 999px;
+    background: #E8EEFB;
+    color: #1D47A8;
+    font-size: 12px;
+    font-weight: 600;
+}

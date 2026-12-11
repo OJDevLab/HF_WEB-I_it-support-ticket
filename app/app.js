@@ -118,7 +118,7 @@ function ticketsAnzeigen() {
                 .filter(w => w.von === t.status && w.rolle === rolle)
                 .map(w => `<button onclick="klicken(${t.id}, '${w.nach}')">${w.nach}</button>`)
                 .join(' ');
-            return `<p>#${t.id} · ${esc(t.titel)} · ${t.status} ${buttons}</p>`;
+            return `<p>#${t.id} · ${esc(t.titel)} <span class="status">${t.status}</span><br>${buttons}</p>`;
         })
         .join('');
 }
