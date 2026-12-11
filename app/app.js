@@ -417,7 +417,29 @@ function servicedeskAnsicht() {
 }
 
 function bearbeiterAnsicht() {
-    return '<p class="leer">Ansicht Bearbeiter folgt.</p>';
+    const person = aktuellePerson();
+    const meine = ladenTickets()
+        .filter(t => t.bearbeiter === person)
+        .filter(t => t.status === 'Zugewiesen' || t.status === 'In Bearbeitung')
+        .sort((a, b) => PRIORITAETEN.indexOf(a.prioritaet) - PRIORITAETEN.indexOf(b.prioritaet));   // dringendste zuerst
+
+    const karten = meine
+        .map(t => `
+            <div class="karte aufgabe">
+                ${prioBadge(t.prioritaet)}
+                <div class="wachsen">
+                    <strong>#${t.id} ${esc(t.titel)}</strong>
+                    <p class="leise">${t.kategorie}, Melder: ${esc(t.melder)}, gemeldet ${datum(t.gemeldet)}</p>
+                </div>
+                ${statusBadge(t.status)}
+                ${aktionen(t, false)}
+                <button class="zweit" onclick="setzen('detailId', ${t.id})">Öffnen</button>
+            </div>`)
+        .join('');
+
+    return `
+        <h1>Meine Aufgaben (${meine.length})</h1>
+        ${meine.length === 0 ? '<p class="leer">Keine offenen Aufgaben.</p>' : karten}`;
 }
 
 function detailAnsicht() {
