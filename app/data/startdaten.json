@@ -1,0 +1,389 @@
+{
+  "personen": [
+    {
+      "id": 1,
+      "name": "Anna Meier",
+      "rolle": "Melder"
+    },
+    {
+      "id": 2,
+      "name": "Marco Rossi",
+      "rolle": "Melder"
+    },
+    {
+      "id": 3,
+      "name": "Sara Keller",
+      "rolle": "Melder"
+    },
+    {
+      "id": 4,
+      "name": "Nina Frei",
+      "rolle": "Servicedesk"
+    },
+    {
+      "id": 5,
+      "name": "Lena Brunner",
+      "rolle": "Bearbeiter"
+    },
+    {
+      "id": 6,
+      "name": "Jonas Huber",
+      "rolle": "Bearbeiter"
+    },
+    {
+      "id": 7,
+      "name": "David Graf",
+      "rolle": "Bearbeiter"
+    }
+  ],
+  "tickets": [
+    {
+      "id": 1001,
+      "titel": "Drucker im 2. OG druckt nicht",
+      "beschreibung": "Der Drucker zeigt Papierstau an, es steckt aber kein Papier im Gerät.",
+      "kategorie": "Hardware",
+      "prioritaet": null,
+      "status": "Neu",
+      "melderId": 1,
+      "bearbeiterId": null,
+      "gemeldet": "2026-12-09T08:10:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-09T08:10:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "titel": "Passwort abgelaufen",
+      "beschreibung": "Ich kann mich seit heute Morgen nicht mehr am Notebook anmelden.",
+      "kategorie": "Zugang",
+      "prioritaet": null,
+      "status": "Neu",
+      "melderId": 2,
+      "bearbeiterId": null,
+      "gemeldet": "2026-12-10T07:45:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-10T07:45:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "titel": "Excel stürzt beim Öffnen ab",
+      "beschreibung": "Beim Öffnen der Datei Budget 2027 schliesst sich Excel sofort.",
+      "kategorie": "Software",
+      "prioritaet": null,
+      "status": "Neu",
+      "melderId": 3,
+      "bearbeiterId": null,
+      "gemeldet": "2026-12-10T13:20:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-10T13:20:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "titel": "E-Mail-Postfach voll",
+      "beschreibung": "Ich kann keine Mails mehr empfangen, das Postfach meldet 100 Prozent.",
+      "kategorie": "Software",
+      "prioritaet": "Mittel",
+      "status": "Zugewiesen",
+      "melderId": 2,
+      "bearbeiterId": 5,
+      "gemeldet": "2026-12-07T14:20:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-07T14:20:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-07T15:00:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Mittel, Lena Brunner zugewiesen"
+        }
+      ]
+    },
+    {
+      "id": 1005,
+      "titel": "WLAN im Sitzungszimmer langsam",
+      "beschreibung": "Im Sitzungszimmer 3 bricht die Videokonferenz wegen des WLAN ab.",
+      "kategorie": "Netzwerk",
+      "prioritaet": "Hoch",
+      "status": "Zugewiesen",
+      "melderId": 1,
+      "bearbeiterId": 6,
+      "gemeldet": "2026-12-08T09:30:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-08T09:30:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-08T10:15:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Hoch, Jonas Huber zugewiesen"
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "titel": "Bildschirm flackert",
+      "beschreibung": "Der zweite Bildschirm flackert alle paar Sekunden.",
+      "kategorie": "Hardware",
+      "prioritaet": "Hoch",
+      "status": "In Bearbeitung",
+      "melderId": 1,
+      "bearbeiterId": 5,
+      "gemeldet": "2026-12-03T09:05:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-03T09:05:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-03T10:00:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Hoch, Lena Brunner zugewiesen"
+        },
+        {
+          "zeit": "2026-12-03T14:40:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "titel": "Kein Zugriff auf Projektlaufwerk",
+      "beschreibung": "Das Laufwerk P: meldet Zugriff verweigert, das ganze Team ist betroffen.",
+      "kategorie": "Zugang",
+      "prioritaet": "Kritisch",
+      "status": "In Bearbeitung",
+      "melderId": 3,
+      "bearbeiterId": 6,
+      "gemeldet": "2026-12-10T08:00:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-10T08:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-10T08:10:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Kritisch, Jonas Huber zugewiesen"
+        },
+        {
+          "zeit": "2026-12-10T08:30:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        }
+      ]
+    },
+    {
+      "id": 1008,
+      "titel": "VPN-Verbindung bricht ab",
+      "beschreibung": "Das VPN trennt sich im Homeoffice alle paar Minuten.",
+      "kategorie": "Netzwerk",
+      "prioritaet": "Mittel",
+      "status": "Gelöst",
+      "melderId": 1,
+      "bearbeiterId": 6,
+      "gemeldet": "2026-12-01T10:00:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-01T10:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-01T11:00:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Mittel, Jonas Huber zugewiesen"
+        },
+        {
+          "zeit": "2026-12-02T08:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        },
+        {
+          "zeit": "2026-12-03T16:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Als gelöst markieren: VPN-Client auf Version 5.2 aktualisiert"
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "titel": "Tastatur defekt",
+      "beschreibung": "Mehrere Tasten der Tastatur reagieren nicht mehr.",
+      "kategorie": "Hardware",
+      "prioritaet": "Tief",
+      "status": "Gelöst",
+      "melderId": 2,
+      "bearbeiterId": 5,
+      "gemeldet": "2026-12-04T11:00:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-04T11:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-04T11:30:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Tief, Lena Brunner zugewiesen"
+        },
+        {
+          "zeit": "2026-12-05T09:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        },
+        {
+          "zeit": "2026-12-05T09:20:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Als gelöst markieren: Tastatur ersetzt"
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "titel": "Kamera in Teams wird nicht erkannt",
+      "beschreibung": "In Teams erscheint keine Kamera zur Auswahl.",
+      "kategorie": "Software",
+      "prioritaet": "Mittel",
+      "status": "Geschlossen",
+      "melderId": 3,
+      "bearbeiterId": 5,
+      "gemeldet": "2026-11-30T15:00:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-11-30T15:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-11-30T15:30:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Mittel, Lena Brunner zugewiesen"
+        },
+        {
+          "zeit": "2026-12-01T08:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        },
+        {
+          "zeit": "2026-12-01T08:40:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Als gelöst markieren: Kameratreiber neu installiert"
+        },
+        {
+          "zeit": "2026-12-01T10:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Bestätigen"
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "titel": "Headset ohne Ton",
+      "beschreibung": "Über das Headset ist bei Anrufen nichts zu hören.",
+      "kategorie": "Hardware",
+      "prioritaet": "Tief",
+      "status": "Geschlossen",
+      "melderId": 2,
+      "bearbeiterId": 7,
+      "gemeldet": "2026-11-27T13:00:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-11-27T13:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-11-27T13:30:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Tief, David Graf zugewiesen"
+        },
+        {
+          "zeit": "2026-11-28T08:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        },
+        {
+          "zeit": "2026-11-28T08:15:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Als gelöst markieren: Audioausgabe auf Headset umgestellt"
+        },
+        {
+          "zeit": "2026-11-28T09:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Bestätigen"
+        }
+      ]
+    },
+    {
+      "id": 1012,
+      "titel": "Scanner speichert nicht im Ordner",
+      "beschreibung": "Gescannte Dokumente landen nicht mehr im Ordner Scans.",
+      "kategorie": "Hardware",
+      "prioritaet": "Mittel",
+      "status": "Wieder geöffnet",
+      "melderId": 1,
+      "bearbeiterId": 7,
+      "gemeldet": "2026-12-02T09:00:00.000Z",
+      "archiviert": false,
+      "verlauf": [
+        {
+          "zeit": "2026-12-02T09:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Ticket erfasst"
+        },
+        {
+          "zeit": "2026-12-02T09:30:00.000Z",
+          "rolle": "Servicedesk",
+          "text": "Priorität Mittel, David Graf zugewiesen"
+        },
+        {
+          "zeit": "2026-12-02T13:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Starten"
+        },
+        {
+          "zeit": "2026-12-02T14:00:00.000Z",
+          "rolle": "Bearbeiter",
+          "text": "Als gelöst markieren: Zielordner neu verbunden"
+        },
+        {
+          "zeit": "2026-12-04T08:00:00.000Z",
+          "rolle": "Melder",
+          "text": "Problem besteht noch"
+        }
+      ]
+    }
+  ]
+}
