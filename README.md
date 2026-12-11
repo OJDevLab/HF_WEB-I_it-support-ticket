@@ -145,7 +145,7 @@ Wir haben Claude (Anthropic) als Werkzeug eingesetzt, für Erklärungen, Code-Vo
 | JavaScript | Speicherung, Beispieldaten und Statusregeln selbst geschrieben, KI zur Erklärung und Fehlersuche. Ansichten, Steuerung und Validierung: Grundstruktur von der KI nach unseren Wireframes und User Stories generiert, von uns getestet und mehrfach überarbeitet (Umfang, einfacherer Code, Aufteilung in Module) | Prozess mit allen Rollen durchgespielt, Falscheingaben getestet, `node tests/test.js` |
 | Daten | Datenmodell selbst entworfen, Testdatensätze mit KI erstellt | Tests prüfen IDs, Verweise und Status |
 | Backend | keins | |
-| Docker | Dockerfile selbst geschrieben, KI zur Erklärung, Compose mit KI-Unterstützung | Start auf eigenem Rechner, CI |
+| Docker | Dockerfile und Compose selbst geschrieben, KI zur Erklärung, | Start auf eigenem Rechner, CI |
 | GitHub Pages | Workflow `pages.yml` selbst geschrieben, ohne KI | Deployment läuft, App online durchgespielt |
 | Tests und CI | mithilfe von KI nach unseren Vorgaben generiert | CI auf GitHub grün |
 | Dokumentation | Wireframes und Style-Board mit Claude Design (laut Dozent zulässig), User Stories und Zustandsdiagramm mit KI nach unseren Rollen und unserem Ablauf formuliert | gelesen und mit der App abgeglichen |
