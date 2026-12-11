@@ -30,6 +30,21 @@ python3 -m http.server 8080
 
 **Testdaten:** Beim ersten Start werden 12 Tickets und 7 Personen aus `app/data/startdaten.json` geladen und danach im `localStorage` gespeichert. Der Button **„Testdaten zurücksetzen“** unten auf der Seite lädt die Startdaten neu.
 
+## Veröffentlichung mit GitHub Pages
+
+Die statische Anwendung kann ohne Docker direkt auf GitHub Pages laufen. Der Workflow `.github/workflows/pages.yml` veröffentlicht ausschliesslich den Ordner `app/` bei Änderungen an der Anwendung oder am Workflow auf `main`. Er kann auch manuell über **Actions → GitHub Pages → Run workflow** gestartet werden.
+
+**Einmalige Einrichtung:**
+
+1. Die Änderungen committen und auf GitHub nach `main` pushen.
+2. Im Repository unter **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions** auswählen.
+3. Unter **Actions → GitHub Pages** den Workflow starten bzw. den nächsten passenden Push abwarten.
+4. Nach erfolgreichem Deployment ist die Anwendung voraussichtlich unter https://ojdevlab.github.io/HF_WEB-I_it-support-ticket/ erreichbar. Die verbindliche Adresse steht im Deployment des Environments `github-pages`.
+
+Es ist kein Build-Schritt nötig. Relative Pfade für CSS, JavaScript und Startdaten unterstützen den Repository-Unterpfad. Daten bleiben auch auf GitHub Pages ausschliesslich im jeweiligen Browser gespeichert. Die Veröffentlichung ist kein produktiver Supportdienst mit Login oder gemeinsamem Datenbestand.
+
+Der bestehende CI-Workflow bleibt unverändert und läuft separat; der Pages-Workflow wartet nicht auf dessen Ergebnis.
+
 ## Technik
 
 | Bereich | Technik |
@@ -37,7 +52,7 @@ python3 -m http.server 8080
 | Oberfläche | HTML, CSS, JavaScript als ES-Module, ohne Frameworks und ohne Bibliotheken |
 | Daten | JSON-Datei mit Startdaten (per `fetch`), danach `localStorage` im Browser |
 | Backend | keins, statische Dateien |
-| Auslieferung | Docker mit `nginx:alpine` |
+| Auslieferung | Docker mit `nginx:alpine` oder GitHub Pages |
 | Tests | Node.js 22 mit `node:assert`, ohne Zusatzpakete |
 | CI | GitHub Actions |
 
