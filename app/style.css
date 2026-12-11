@@ -1,16 +1,37 @@
 /* Farben und Masse nach dem Style-Board (docs/wireframes/5-styleboard.png) */
 body {
-    margin: 0 auto;
-    max-width: 900px;
-    padding: 24px;
+    margin: 0;
     background: #F4F4F2;
     color: #1B1B1A;
     font-family: system-ui, sans-serif;
+    font-size: 15px;
 }
 
-h1 { font-size: 28px; }
-h2 { font-size: 18px; margin-top: 0; }
+/* Kopfzeile mit Rollenwahl */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    background: #1F4E8C;
+    color: #FFFFFF;
+}
 
+.logo { font-size: 17px; margin-right: auto; }
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 32px 48px;
+}
+
+h1 { font-size: 28px; margin: 16px 0 6px; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+.leise { color: #55554F; font-size: 13px; margin: 4px 0; }
+small { color: #55554F; margin-left: 12px; }
+
+/* Formulare */
 label {
     display: block;
     margin: 12px 0 6px;
@@ -18,50 +39,114 @@ label {
     font-weight: 600;
 }
 
+header label, .filter label { display: inline; margin: 0; }
+
 input, select, textarea {
-    width: 100%;
     box-sizing: border-box;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid #BDBDB7;
-    border-radius: 8px;
+    border-radius: 4px;
+    background: #FFFFFF;
     font: inherit;
 }
 
-#rolle { width: auto; }
+form input, form select, form textarea, aside textarea { width: 100%; }
 
-/* Karten: Formular und jedes Ticket */
-form, #ticket-list p {
+/* Karten */
+.karte {
     background: #FFFFFF;
     border: 1px solid #D9D9D4;
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 16px 20px;
     margin: 16px 0;
 }
+
+.hinweis { border-left: 4px solid #1F6B57; }
 
 /* Buttons mindestens 44 px hoch (Touch-Ziel) */
 button {
     min-height: 44px;
     margin: 8px 8px 0 0;
     padding: 10px 16px;
-    border: 1px solid #1B1B1A;
-    border-radius: 8px;
-    background: #1B1B1A;
+    border: 1px solid #1F4E8C;
+    border-radius: 4px;
+    background: #1F4E8C;
     color: #FFFFFF;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
 }
 
-button:hover { background: #3A3A38; }
+button:hover { background: #163A69; }
+button.zweit { background: #FFFFFF; color: #1F4E8C; border-color: #1F4E8C; }
+button.zweit:hover { background: #EAF0F8; }
 
-/* Status immer als Text, Farbe nur zusätzlich */
-.status {
+/* Titel als Link, der eine Detailansicht öffnet */
+button.link {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #1F4E8C;
+    text-decoration: underline;
+    text-align: left;
+}
+
+button.link:hover { background: none; color: #1F4E8C; }
+
+/* Tabs und Filter */
+.tabs { border-bottom: 2px solid #1F4E8C; }
+.tabs button, .filter button { background: #FFFFFF; color: #3A3A38; border-color: #BDBDB7; }
+.tabs button { margin: 0 4px 0 0; border-bottom: none; border-radius: 4px 4px 0 0; }
+.tabs button.aktiv, .filter button.aktiv { background: #1F4E8C; color: #FFFFFF; border-color: #1F4E8C; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+
+/* Tabellen, breite Tabellen scrollen auf kleinen Bildschirmen */
+.tabelle { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 12px; color: #55554F; padding: 10px 12px; border-bottom: 1px solid #D9D9D4; }
+td { padding: 10px 12px; border-bottom: 1px solid #ECECE8; vertical-align: middle; }
+td button { margin: 0; }
+
+/* Bearbeiter-Aufgaben */
+.aufgabe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.aufgabe button { margin: 0; }
+.wachsen { flex: 1 1 300px; min-width: 0; }
+
+/* Detailansicht */
+.spalten { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+aside { flex: 1 1 280px; }
+dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+dt { font-size: 12px; color: #55554F; }
+dd { margin: 2px 0 0; font-weight: 500; }
+.verlauf { list-style: none; padding: 0; margin: 0; }
+.verlauf li { padding: 6px 0; }
+
+/* Rückmeldungen und leere Zustände */
+.meldung { background: #E4F3EF; border: 1px solid #B5DDD1; color: #1F6B57; border-radius: 4px; padding: 12px 16px; }
+.leer { border: 1px dashed #BDBDB7; border-radius: 4px; padding: 20px; text-align: center; color: #55554F; }
+
+/* Badges: Status und Priorität immer mit Text, Farbe nur zusätzlich */
+.badge {
     display: inline-block;
     padding: 3px 10px;
-    border: 1px solid #B9CBF2;
-    border-radius: 999px;
-    background: #E8EEFB;
-    color: #1D47A8;
+    border: 1px solid;
+    border-radius: 3px;
     font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
+    vertical-align: middle;
 }
+
+.s-neu          { background: #E8EEFB; color: #1D47A8; border-color: #B9CBF2; }
+.s-zugewiesen   { background: #EFEDF8; color: #4A3F8C; border-color: #CFC9EB; }
+.s-bearbeitung  { background: #FDF0E3; color: #8A4A0B; border-color: #F1CFA8; }
+.s-geloest      { background: #E4F3EF; color: #1F6B57; border-color: #B5DDD1; }
+.s-geschlossen  { background: #EEEEEC; color: #55554F; border-color: #D3D3CE; }
+.s-wieder       { background: #F7E8EF; color: #8C2F5A; border-color: #E6C3D4; }
+
+.p-kritisch { background: #8A4A0B; color: #FFFFFF; border-color: #8A4A0B; }
+.p-hoch     { background: #FFFFFF; color: #8A4A0B; border-color: #8A4A0B; }
+.p-mittel   { background: #FFFFFF; color: #1D47A8; border-color: #1D47A8; }
+.p-tief     { background: #FFFFFF; color: #55554F; border-color: #8A8A84; }
