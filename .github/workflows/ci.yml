@@ -13,7 +13,10 @@ jobs:
           node-version: 22
 
       - name: Syntax prüfen
-        run: node --check app/app.js
+        run: |
+          for datei in app/js/*.js; do
+            node --check "$datei"
+          done
 
       - name: Tests
         run: node tests/test.js
@@ -24,3 +27,5 @@ jobs:
           docker run -d -p 8080:80 it-support-ticket
           sleep 2
           curl -f http://localhost:8080/
+          curl -f http://localhost:8080/js/main.js
+          curl -f http://localhost:8080/data/startdaten.json

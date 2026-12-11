@@ -10,18 +10,19 @@
     <header>
         <strong class="logo">IT-Support</strong>
         <label for="rolle">Rolle</label>
-        <select id="rolle" onchange="rolleWechseln()">
+        <select id="rolle">
             <option>Melder</option>
             <option>Servicedesk</option>
             <option>Bearbeiter</option>
         </select>
-        <select id="person" aria-label="Bearbeiter" onchange="rolleWechseln()">
-            <option>Timeo</option>
-            <option>Olivier</option>
-        </select>
+        <label for="person">Person</label>
+        <select id="person"></select>
     </header>
     <main id="app"></main>
+    <footer>
+        <button type="button" id="zuruecksetzen" class="zweit">Testdaten zurücksetzen</button>
+    </footer>
 
-    <script src="app.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
