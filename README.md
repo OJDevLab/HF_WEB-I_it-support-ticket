@@ -32,18 +32,9 @@ python3 -m http.server 8080
 
 ## Veröffentlichung mit GitHub Pages
 
-Die statische Anwendung kann ohne Docker direkt auf GitHub Pages laufen. Der Workflow `.github/workflows/pages.yml` veröffentlicht ausschliesslich den Ordner `app/` bei Änderungen an der Anwendung oder am Workflow auf `main`. Er kann auch manuell über **Actions → GitHub Pages → Run workflow** gestartet werden.
+**Online:** https://ojdevlab.github.io/HF_WEB-I_it-support-ticket/
 
-**Einmalige Einrichtung:**
-
-1. Die Änderungen committen und auf GitHub nach `main` pushen.
-2. Im Repository unter **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions** auswählen.
-3. Unter **Actions → GitHub Pages** den Workflow starten bzw. den nächsten passenden Push abwarten.
-4. Nach erfolgreichem Deployment ist die Anwendung voraussichtlich unter https://ojdevlab.github.io/HF_WEB-I_it-support-ticket/ erreichbar. Die verbindliche Adresse steht im Deployment des Environments `github-pages`.
-
-Es ist kein Build-Schritt nötig. Relative Pfade für CSS, JavaScript und Startdaten unterstützen den Repository-Unterpfad. Daten bleiben auch auf GitHub Pages ausschliesslich im jeweiligen Browser gespeichert. Die Veröffentlichung ist kein produktiver Supportdienst mit Login oder gemeinsamem Datenbestand.
-
-Der bestehende CI-Workflow bleibt unverändert und läuft separat; der Pages-Workflow wartet nicht auf dessen Ergebnis.
+Der Workflow `.github/workflows/pages.yml` veröffentlicht bei jedem Push auf `main` den Ordner `app/` auf GitHub Pages. Ein Build-Schritt ist nicht nötig, alle Pfade sind relativ. Die Daten bleiben auch online nur im jeweiligen Browser gespeichert, es gibt keinen gemeinsamen Datenbestand und keinen Login.
 
 ## Technik
 
@@ -124,7 +115,7 @@ Die Tests prüfen Startdaten, Rollenregeln, unzulässige Übergänge, Validierun
 | Person | Teile |
 |---|---|
 | Olivier Jost | Projektidee und Rollen, Speicherung, Beispieldaten und Statusregeln (erste Fassung), Dockerfile, Docker Compose, Git-Ablauf mit Pull Requests, Tests im Browser |
-| Timeo Liechti | Projektleitung, Reviews der Pull Requests, Qualitätskontrolle (Tests im Browser, Abgleich mit User Stories und Bewertungsraster), Merge nach `main` |
+| Timeo Liechti | Projektleitung, Deployment auf GitHub Pages (`pages.yml`), Reviews der Pull Requests, Qualitätskontrolle (Tests im Browser, Abgleich mit User Stories und Bewertungsraster), Merge nach `main` |
 
 ## Abweichungen
 
@@ -135,7 +126,7 @@ Die Tests prüfen Startdaten, Rollenregeln, unzulässige Übergänge, Validierun
 | Mockup | Kopfzeile mit zusätzlicher Personenwahl | Melder und Bearbeiter sehen nur ihre eigenen Tickets, dafür muss die Person wählbar sein |
 | User Stories | US-11 Teamleiter (Could) nicht umgesetzt | Zeitrahmen von einer Woche, die Auswertung beim Servicedesk deckt einen Teil ab |
 | User Stories | US-13 Ticket korrigieren und US-14 Archivieren ergänzt | Erfassen, Bearbeiten und Archivieren gehören zur Datenpflege |
-| Zustandsdiagramm | keine | |
+| Zustandsdiagramm | gegenüber dem ersten Entwurf ergänzt: Servicedesk löst einfache Fälle direkt aus „Neu“, Bearbeiter kann an den Servicedesk zurückgeben („Neu“), „Wieder geöffnet“ geht zurück an den Servicedesk („Zugewiesen“) | im ersten Entwurf fehlten Wege für Fehlzuweisungen und abgelehnte Lösungen, ein Ticket wäre dort stecken geblieben |
 
 ## Grenzen
 
@@ -150,11 +141,12 @@ Wir haben Claude (Anthropic) als Werkzeug eingesetzt, für Erklärungen, Code-Vo
 | Bereich | Einsatz von KI | Prüfung |
 |---|---|---|
 | HTML | Grundstruktur von der KI nach unseren Wireframes generiert, von uns getestet und überarbeitet | im Browser durchgespielt, Validator, Lighthouse |
-| CSS | Grundstruktur von der KI nach unserem Style-Board generiert, von uns überarbeitet (eigene Farbgebung) | Sichtprüfung bei 375 und 1280 px |
+| CSS | Grundstruktur von der KI nach unserem Style-Board generiert, von uns überarbeitet | Sichtprüfung bei 375 und 1280 px |
 | JavaScript | Speicherung, Beispieldaten und Statusregeln selbst geschrieben, KI zur Erklärung und Fehlersuche. Ansichten, Steuerung und Validierung: Grundstruktur von der KI nach unseren Wireframes und User Stories generiert, von uns getestet und mehrfach überarbeitet (Umfang, einfacherer Code, Aufteilung in Module) | Prozess mit allen Rollen durchgespielt, Falscheingaben getestet, `node tests/test.js` |
 | Daten | Datenmodell selbst entworfen, Testdatensätze mit KI erstellt | Tests prüfen IDs, Verweise und Status |
 | Backend | keins | |
-| Docker | Dockerfile selbst geschrieben, KI zur Erklärung, Compose mit KI-Unterstützung | Start auf eigenem Rechner, CI |
+| Docker | Dockerfile und Compose selbst geschrieben, KI zur Erklärung, | Start auf eigenem Rechner, CI |
+| GitHub Pages | Workflow `pages.yml` selbst geschrieben, ohne KI | Deployment läuft, App online durchgespielt |
 | Tests und CI | mithilfe von KI nach unseren Vorgaben generiert | CI auf GitHub grün |
 | Dokumentation | Wireframes und Style-Board mit Claude Design (laut Dozent zulässig), User Stories und Zustandsdiagramm mit KI nach unseren Rollen und unserem Ablauf formuliert | gelesen und mit der App abgeglichen |
 
@@ -171,6 +163,7 @@ Wir haben Claude (Anthropic) als Werkzeug eingesetzt, für Erklärungen, Code-Vo
 | Nr. | Zusatzleistung | Wo |
 |---|---|---|
 | X3 | Automatisierte Tests, lauffähig im Repository und in der CI | `tests/test.js`, `.github/workflows/ci.yml` |
+| X4 | Anwendung öffentlich erreichbar mit GitHub Pages: https://ojdevlab.github.io/HF_WEB-I_it-support-ticket/ | `.github/workflows/pages.yml` |
 
 ## Nachweis Basisanforderungen
 
