@@ -141,7 +141,7 @@ Wir haben Claude (Anthropic) als Werkzeug eingesetzt, für Erklärungen, Code-Vo
 | Bereich | Einsatz von KI | Prüfung |
 |---|---|---|
 | HTML | Grundstruktur von der KI nach unseren Wireframes generiert, von uns getestet und überarbeitet | im Browser durchgespielt, Validator, Lighthouse |
-| CSS | Grundstruktur von der KI nach unserem Style-Board generiert, von uns überarbeitet (eigene Farbgebung) | Sichtprüfung bei 375 und 1280 px |
+| CSS | Grundstruktur von der KI nach unserem Style-Board generiert, von uns überarbeitet | Sichtprüfung bei 375 und 1280 px |
 | JavaScript | Speicherung, Beispieldaten und Statusregeln selbst geschrieben, KI zur Erklärung und Fehlersuche. Ansichten, Steuerung und Validierung: Grundstruktur von der KI nach unseren Wireframes und User Stories generiert, von uns getestet und mehrfach überarbeitet (Umfang, einfacherer Code, Aufteilung in Module) | Prozess mit allen Rollen durchgespielt, Falscheingaben getestet, `node tests/test.js` |
 | Daten | Datenmodell selbst entworfen, Testdatensätze mit KI erstellt | Tests prüfen IDs, Verweise und Status |
 | Backend | keins | |
