@@ -364,7 +364,56 @@ function melderAnsicht() {
 }
 
 function servicedeskAnsicht() {
-    return '<p class="leer">Ansicht Servicedesk folgt.</p>';
+    const alle = ladenTickets();
+    const warteschlange = alle.filter(t => t.status === 'Neu' || t.status === 'Wieder geöffnet');
+    let sichtbar = zustand.sdFilterStatus === 'Warteschlange' ? warteschlange : alle;
+    if (zustand.sdFilterPrio !== 'Alle') {
+        sichtbar = sichtbar.filter(t => t.prioritaet === zustand.sdFilterPrio);
+    }
+    sichtbar = [...sichtbar].sort((a, b) => a.gemeldet.localeCompare(b.gemeldet));   // älteste zuerst
+
+    const auswahl = (werte, aktuell) => werte
+        .map(w => `<option ${w === aktuell ? 'selected' : ''}>${w}</option>`)
+        .join('');
+
+    const zeilen = sichtbar
+        .map(t => {
+            const kannZuweisen = darfWechseln(t.status, 'Zugewiesen', 'Servicedesk');
+            return `
+            <tr>
+                <td>#${t.id}</td>
+                <td>${titelLink(t)}</td>
+                <td>${t.kategorie}</td>
+                <td>${datum(t.gemeldet)}</td>
+                <td>${statusBadge(t.status)}</td>
+                <td>${kannZuweisen ? `
+                    <select id="prio-${t.id}" aria-label="Priorität #${t.id}">
+                        <option value="">Bitte wählen</option>${auswahl(PRIORITAETEN, t.prioritaet)}
+                    </select>` : prioBadge(t.prioritaet)}</td>
+                <td>${kannZuweisen ? `
+                    <select id="bearb-${t.id}" aria-label="Bearbeiter #${t.id}">
+                        <option value="">Bitte wählen</option>${auswahl(BEARBEITER, t.bearbeiter)}
+                    </select>` : (t.bearbeiter || '')}</td>
+                <td>${kannZuweisen ? `<button onclick="zuweisen(${t.id})">Zuweisen</button>` : ''}</td>
+            </tr>`;
+        })
+        .join('');
+
+    return `
+        <h1>Warteschlange (${warteschlange.length})</h1>
+        <div class="filter">
+            <label for="f-status">Status</label>
+            <select id="f-status" onchange="setzen('sdFilterStatus', this.value)">${auswahl(['Warteschlange', 'Alle'], zustand.sdFilterStatus)}</select>
+            <label for="f-prio">Priorität</label>
+            <select id="f-prio" onchange="setzen('sdFilterPrio', this.value)">${auswahl(['Alle', ...PRIORITAETEN], zustand.sdFilterPrio)}</select>
+        </div>
+        ${sichtbar.length === 0 ? '<p class="leer">Keine offenen Tickets in der Warteschlange.</p>' : `
+        <div class="karte tabelle">
+            <table>
+                <tr><th>Nr.</th><th>Titel</th><th>Kategorie</th><th>Eingang</th><th>Status</th><th>Priorität</th><th>Bearbeiter</th><th></th></tr>
+                ${zeilen}
+            </table>
+        </div>`}`;
 }
 
 function bearbeiterAnsicht() {
